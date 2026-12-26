@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alpha</title>
 <style>
-/*#BLOC:style-base*/
 :root {
   --fond: #0b0e0c;
   --carte: #121713;
@@ -27,9 +26,7 @@ body {
   padding: 0 16px 60px;
 }
 main { max-width: 680px; margin: 0 auto; }
-/*#FIN:style-base*/
 
-/*#BLOC:style-entete*/
 header { padding: 44px 0 26px; border-bottom: 1px solid var(--ligne); }
 .surtitre {
   font: 12px var(--mono);
@@ -57,9 +54,7 @@ button {
   padding: 9px 14px;
   border-radius: 3px;
 }
-/*#FIN:style-entete*/
 
-/*#BLOC:style-sections*/
 details { border-bottom: 1px solid var(--ligne); }
 summary {
   list-style: none;
@@ -82,9 +77,7 @@ h4 {
   text-transform: uppercase;
   margin: 18px 0 10px;
 }
-/*#FIN:style-sections*/
 
-/*#BLOC:style-cartes*/
 .item {
   background: var(--carte);
   border-left: 2px solid var(--sodium);
@@ -107,7 +100,32 @@ h4 {
 .t.d { color: var(--sodium); }
 .t.p { color: var(--vert); }
 .t.v { color: var(--doux); }
-/*#FIN:style-cartes*/
+body.realisateur .t,
+body.realisateur .item.vide,
+body.realisateur .item.propose,
+body.realisateur summary .num,
+body.realisateur .compteur span:nth-child(-n+3),
+body.realisateur #plier,
+body.realisateur h4:has(+ .item.vide),
+body.realisateur details:not(:has(.item:not(.vide):not(.propose))) {
+  display: none;
+}
+body.realisateur .visee,
+body.realisateur #modele {
+  display: none;
+}
+@media print {
+  body { background: #fff; color: #111; padding: 0; }
+  .item { background: #fff; break-inside: avoid; }
+  .item p, .item.vide p, .sous, .surtitre, .compteur, .compteur b, .duree, summary, h4 { color: #111; }
+  button, #mastercode-install, #mastercode-update { display: none !important; }
+  summary::after { display: none; }
+}
+.duree {
+  float: right;
+  font: 11px var(--mono);
+  color: var(--sodium);
+}
 </style>
 <meta property="og:title" content="Alpha">
 <meta name="twitter:title" content="Alpha">
@@ -143,7 +161,6 @@ h4 {
 <body>
 <main>
 
-<!--#BLOC:entete-->
 <header>
   <div class="surtitre">Dossier confidentiel</div>
   <h1>Alpha</h1>
@@ -152,12 +169,53 @@ h4 {
     <span><b id="nd">0</b> décidés</span>
     <span><b id="np">0</b> proposés</span>
     <span><b id="nv">0</b> à remplir</span>
+    <span>Durée : <b id="duree-totale">0 s</b></span>
+    <span class="visee">Visée : <b id="duree-visee">4 min</b></span>
   </div>
   <button id="plier">Tout ouvrir</button>
+  <button id="vue">Vue réalisateur</button>
+  <button id="pdf">PDF</button>
+  <button id="modele">Structure vierge</button>
 </header>
-<!--#FIN:entete-->
 
-<!--#BLOC:noyau-->
+<details open>
+  <summary><span class="num">00</span>Présentation</summary>
+  <div class="contenu">
+    <div class="item">
+      <span class="t d">Décidé</span>
+      <h3>Fiche du projet</h3>
+      <p><b>Forme.</b> Film de fiction, présenté d'abord par une animation narrée.</p>
+      <p><b>Ton.</b> Sombre et tendu.</p>
+      <p><b>Auteur.</b> Laiche Brahim. Tous droits réservés.</p>
+    </div>
+    <div class="item propose">
+      <span class="t p">Proposé</span>
+      <h3>Genre et public</h3>
+      <p>Thriller d'anticipation, pour adultes et jeunes adultes.</p>
+    </div>
+    <div class="item propose">
+      <span class="t p">Proposé</span>
+      <h3>Logline</h3>
+      <p>Alors que des dirigeants veulent contrôler la population, un vibe codeur fonde une société secrète qui construit des outils que personne ne peut éteindre.</p>
+    </div>
+    <div class="item propose">
+      <span class="t p">Proposé</span>
+      <h3>Synopsis</h3>
+      <p>Des gens construisent avec l'IA, vendent trop vite et récoltent les problèmes. Les développeurs se moquent d'eux. Alpha, vibe codeur lui aussi, en réunit d'autres autour de règles strictes : des faux noms, dix testeurs avant toute vente, aucun produit qui dépende d'une IA ou d'une API.</p>
+      <p>Dans un garage que personne ne soupçonne, le groupe grandit, et les moqueurs finissent par le rejoindre. L'atelier devient une résistance, puis une société secrète présente partout.</p>
+    </div>
+    <div class="item vide">
+      <span class="t v">À remplir</span>
+      <h3>Note d'intention</h3>
+      <p>Avec tes mots : pourquoi cette histoire, pourquoi maintenant, et qu'a-t-elle de toi ?</p>
+    </div>
+    <div class="item vide">
+      <span class="t v">À remplir</span>
+      <h3>Contact</h3>
+      <p>L'e-mail ou le téléphone à donner au réalisateur.</p>
+    </div>
+  </div>
+</details>
 <details open>
   <summary><span class="num">01</span>Le noyau</summary>
   <div class="contenu">
@@ -183,9 +241,7 @@ h4 {
     </div>
   </div>
 </details>
-<!--#FIN:noyau-->
 
-<!--#BLOC:monde-->
 <details>
   <summary><span class="num">02</span>Le monde</summary>
   <div class="contenu">
@@ -211,9 +267,7 @@ h4 {
     </div>
   </div>
 </details>
-<!--#FIN:monde-->
 
-<!--#BLOC:societe-->
 <details>
   <summary><span class="num">03</span>La société</summary>
   <div class="contenu">
@@ -237,11 +291,14 @@ h4 {
       <h3>L'entrée</h3>
       <p>Quelles épreuves faut-il passer pour être admis ?</p>
     </div>
+    <div class="item">
+      <span class="t d">Décidé</span>
+      <h3>Le quartier général</h3>
+      <p>Un très grand garage insoupçonnable, ouvert aux nouveaux. Des tables, aucun ordinateur fourni, seulement le Wi-Fi : chacun apporte son téléphone ou son PC et code avec l'IA.</p>
+    </div>
   </div>
 </details>
-<!--#FIN:societe-->
 
-<!--#BLOC:regles-->
 <details>
   <summary><span class="num">04</span>Le code</summary>
   <div class="contenu">
@@ -269,9 +326,7 @@ h4 {
     </div>
   </div>
 </details>
-<!--#FIN:regles-->
 
-<!--#BLOC:hierarchie-->
 <details>
   <summary><span class="num">05</span>La hiérarchie</summary>
   <div class="contenu">
@@ -299,9 +354,7 @@ h4 {
     </div>
   </div>
 </details>
-<!--#FIN:hierarchie-->
 
-<!--#BLOC:personnages-->
 <details>
   <summary><span class="num">06</span>Les personnages</summary>
   <div class="contenu">
@@ -315,10 +368,10 @@ h4 {
       <h3>La blessure d'Alpha</h3>
       <p>Qu'est-ce qui l'a touché au point de tout commencer ?</p>
     </div>
-    <div class="item vide">
-      <span class="t v">À remplir</span>
+    <div class="item">
+      <span class="t d">Décidé</span>
       <h3>Le premier vétéran</h3>
-      <p>Celui qui se moquait le plus fort, et qui finit par venir.</p>
+      <p>Un développeur qui voyait le groupe d'un mauvais œil, puis le rejoint après avoir découvert ce qu'il a construit et ce qu'il vise. D'autres développeurs le suivent.</p>
     </div>
     <div class="item vide">
       <span class="t v">À remplir</span>
@@ -332,9 +385,7 @@ h4 {
     </div>
   </div>
 </details>
-<!--#FIN:personnages-->
 
-<!--#BLOC:recit-->
 <details>
   <summary><span class="num">07</span>Le récit</summary>
   <div class="contenu">
@@ -370,9 +421,7 @@ h4 {
     </div>
   </div>
 </details>
-<!--#FIN:recit-->
 
-<!--#BLOC:direction-->
 <details>
   <summary><span class="num">08</span>Image et son</summary>
   <div class="contenu">
@@ -386,29 +435,41 @@ h4 {
       <h3>La voix</h3>
       <p>Narrateur grave et calme, qui n'élève jamais le ton. Algenib, comme dans tes publicités, peut servir d'essai.</p>
     </div>
+    <div class="item">
+      <span class="t d">Décidé</span>
+      <h3>Durée visée : 4 minutes</h3>
+      <p>Acte I : 40 s. Acte II : 60 s. Acte III : 60 s. Acte IV : 50 s. Acte V : 30 s.</p>
+    </div>
     <div class="item vide">
       <span class="t v">À remplir</span>
-      <h3>Son, format et durée</h3>
-      <p>Musique ou seulement des bruits ? Vertical ou horizontal ? Combien de minutes ?</p>
+      <h3>Son et format</h3>
+      <p>Musique ou seulement des bruits ? Vertical ou horizontal ?</p>
     </div>
   </div>
 </details>
-<!--#FIN:direction-->
 
-<!--#BLOC:scenes-->
 <details>
   <summary><span class="num">09</span>Scènes et narration</summary>
   <div class="contenu">
-    <div class="item vide">
-      <span class="t v">À remplir</span>
-      <h3>Scène 1</h3>
-      <p>Image · Voix off · Son</p>
+    <div class="item">
+      <span class="t d">Décidé</span>
+      <span class="duree" data-sec="45">45 s</span>
+      <h3>Acte II · Le garage</h3>
+      <p><b>Image.</b> Un rideau de fer rouillé au bout d'une zone industrielle, devant lequel personne ne s'arrêterait. Derrière, un hangar immense, des tables dépareillées et, dans la pénombre, des dizaines de visages éclairés par leurs propres écrans. Au mur, un seul boîtier Wi-Fi clignote. Un nouveau entre. Personne ne lève la tête. Il s'assoit, sort son téléphone et devient une lumière de plus.</p>
+      <p><b>Voix off.</b> « Pas de bureau, pas de chef, pas de nom sur la porte. Tu apportes ton outil. Le reste, tu le prouves. »</p>
+      <p><b>Son.</b> Le rideau qui grince, puis un néon et des doigts sur les claviers.</p>
+    </div>
+    <div class="item">
+      <span class="t d">Décidé</span>
+      <span class="duree" data-sec="60">60 s</span>
+      <h3>Acte III · La découverte</h3>
+      <p><b>Image.</b> Un développeur entre dans le garage, décidé à les démasquer. Un outil du groupe dans la main, il arrache la prise du Wi-Fi. Le travail s'arrête, les têtes se lèvent. Sur son écran, l'outil continue de marcher. Long gros plan sur son visage. Il rebranche lui-même la prise, puis tire une chaise. La semaine suivante, d'autres développeurs attendent devant le rideau.</p>
+      <p><b>Voix off.</b> « Il était venu prouver que c'était un jouet. Il a compris pourquoi ils le construisaient : ce qu'on ne peut pas éteindre reste libre. »</p>
+      <p><b>Son.</b> Claviers et néon, puis silence total à la coupure. Un seul clic : l'application répond.</p>
     </div>
   </div>
 </details>
-<!--#FIN:scenes-->
 
-<!--#BLOC:idees-->
 <details>
   <summary><span class="num">10</span>Table des idées</summary>
   <div class="contenu">
@@ -424,11 +485,9 @@ h4 {
     </div>
   </div>
 </details>
-<!--#FIN:idees-->
 
 </main>
 <script>
-/*#BLOC:script*/
 const compter = (classe) => document.querySelectorAll(".t." + classe).length;
 document.getElementById("nd").textContent = compter("d");
 document.getElementById("np").textContent = compter("p");
@@ -440,7 +499,151 @@ bouton.addEventListener("click", () => {
   document.querySelectorAll("details").forEach((d) => (d.open = ouvrir));
   bouton.textContent = ouvrir ? "Tout fermer" : "Tout ouvrir";
 });
-/*#FIN:script*/
+document.getElementById("vue").addEventListener("click", (e) => {
+  const actif = document.body.classList.toggle("realisateur");
+  document.querySelectorAll("details").forEach((d) => (d.open = true));
+  e.target.textContent = actif ? "Vue de travail" : "Vue réalisateur";
+});
+document.getElementById("pdf").addEventListener("click", () => {
+  document.querySelectorAll("details").forEach((d) => (d.open = true));
+  window.print();
+});
+const scriptDossier = document.currentScript;
+/* Structure générique : un texte seul = un intertitre, une paire = [titre, question] */
+const MODELE = [
+  ["Présentation", [
+    ["Fiche du projet", "Forme, ton, auteur."],
+    ["Genre et public", "Quel genre, et pour qui ?"],
+    ["Logline", "L'histoire en une phrase."],
+    ["Synopsis", "L'histoire en deux paragraphes."],
+    ["Note d'intention", "Pourquoi cette histoire, pourquoi maintenant, et qu'a-t-elle de toi ?"],
+    ["Contact", "L'e-mail ou le téléphone à donner au réalisateur."]
+  ]],
+  ["Le noyau", [
+    ["L'histoire", "De quoi parle le film ?"],
+    ["L'ambiance", "Quel ton, quelles références ?"],
+    ["La forme", "Film, série, animation ?"],
+    ["La question centrale", "Que doit se demander le spectateur en sortant ?"]
+  ]],
+  ["Le monde", [
+    ["L'époque et le lieu", "Quand et où tout commence ?"],
+    ["La menace", "Qu'est-ce qui pèse sur ce monde ?"],
+    ["Ceux qui savent", "Qui voit le problème, et qui l'ignore ?"]
+  ]],
+  ["Le groupe", [
+    ["Le but", "Que veulent-ils ensemble ?"],
+    ["Le lieu", "Où se retrouvent-ils ?"],
+    ["L'entrée", "Comment devient-on l'un des leurs ?"],
+    ["L'évolution", "Comment le groupe change-t-il avec le temps ?"]
+  ]],
+  ["Les règles", [
+    ["Les règles", "Que doit-on respecter dans ce monde ?"],
+    ["Les sanctions", "Que risque celui qui enfreint ?"]
+  ]],
+  ["La hiérarchie", [
+    ["Le principe", "Qu'est-ce qui donne du pouvoir ?"],
+    ["Les rangs", "Comment monte-t-on ? Comment tombe-t-on ?"]
+  ]],
+  ["Les personnages", [
+    ["Le personnage principal", "Qui est-il, que veut-il ?"],
+    ["Sa blessure", "Qu'est-ce qui l'a poussé à agir ?"],
+    ["L'allié", "Qui le rejoint, et pourquoi ?"],
+    ["Celui qui trahit", "Qui franchit la ligne ?"],
+    ["L'adversaire", "Qui incarne la menace à l'écran ?"]
+  ]],
+  ["Le récit", [
+    "Acte I",
+    ["La situation", "Comment est la vie avant ?"],
+    "Acte II",
+    ["Le déclencheur", "Qu'est-ce qui lance l'histoire ?"],
+    "Acte III",
+    ["Le basculement", "Qu'est-ce qui change tout ?"],
+    "Acte IV",
+    ["L'affrontement", "Quel est le combat décisif ?"],
+    "Acte V",
+    ["La fin", "Que reste-t-il ?"]
+  ]],
+  ["Image et son", [
+    ["La lumière", "Quelles couleurs, quelles ombres ?"],
+    ["La voix", "Qui raconte, et sur quel ton ?"],
+    ["Son et format", "Musique ou bruits ? Vertical ou horizontal ?"],
+    ["Durée visée", "Combien de minutes, et combien par acte ?"]
+  ]],
+  ["Scènes et narration", [
+    ["Scène 1", "Image · Voix off · Son"]
+  ]],
+  ["Table des idées", [
+    ["Idée", "Les idées qui n'ont pas encore leur place."]
+  ]]
+];
+function sectionVierge([titre, elements], index) {
+  const contenu = elements.map((element) => {
+    if (typeof element === "string") return `    <h4>${element}</h4>`;
+    const [nom, question] = element;
+    const duree = nom === "Scène 1" ? `\n      <span class="duree" data-sec="0">0 s</span>` : "";
+    return `    <div class="item vide">
+      <span class="t v">À remplir</span>${duree}
+      <h3>${nom}</h3>
+      <p>${question}</p>
+    </div>`;
+  }).join("\n");
+  return `<details${index === 0 ? " open" : ""}>
+  <summary><span class="num">${String(index).padStart(2, "0")}</span>${titre}</summary>
+  <div class="contenu">
+${contenu}
+  </div>
+</details>`;
+}
+function structureVierge() {
+  const entete = document.querySelector("main > header").cloneNode(true);
+  entete.querySelector("h1").textContent = "Nouveau film";
+  entete.querySelector(".sous").textContent = "Titre provisoire.";
+  entete.querySelector("#duree-visee").textContent = "à définir";
+  entete.querySelector("#plier").textContent = "Tout ouvrir";
+  entete.querySelector("#vue").textContent = "Vue réalisateur";
+
+  const page = `<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nouveau film</title>
+<style>${document.querySelector("head style").textContent}</style>
+</head>
+<body>
+<main>
+
+${entete.outerHTML}
+
+${MODELE.map(sectionVierge).join("\n\n")}
+
+</main>
+<script>${scriptDossier.textContent}<\/script>
+</body>
+</html>
+`;
+  /* Retire les marqueurs : Bcode redécoupe le nouveau fichier proprement */
+  return page
+    .replace(/^[ \t]*\/\*#(?:BLOC|FIN):.*?\*\/[ \t]*\r?\n/gm, "")
+    .replace(/^[ \t]*<!-{2}#(?:BLOC|FIN):.*?-->[ \t]*\r?\n/gm, "");
+}
+document.getElementById("modele").addEventListener("click", () => {
+  const lien = document.createElement("a");
+  lien.href = URL.createObjectURL(new Blob([structureVierge()], { type: "text/html" }));
+  lien.download = "structure-film.html";
+  document.body.appendChild(lien);
+  lien.click();
+  lien.remove();
+  setTimeout(() => URL.revokeObjectURL(lien.href), 10000);
+});
+function afficherDuree() {
+  let total = 0;
+  document.querySelectorAll(".duree").forEach((e) => (total += Number(e.dataset.sec)));
+  const min = Math.floor(total / 60);
+  const sec = total % 60;
+  document.getElementById("duree-totale").textContent = min ? min + " min " + sec + " s" : sec + " s";
+}
+afficherDuree();
 </script>
 <!-- mastercode:modules:start -->
 <script>
