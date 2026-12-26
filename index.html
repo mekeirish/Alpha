@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alpha</title>
+<style>
+/*#BLOC:style-base*/
+:root {
+  --fond: #0b0e0c;
+  --carte: #121713;
+  --ligne: #27302a;
+  --texte: #d8d9cc;
+  --doux: #8b9389;
+  --sodium: #c9b458;
+  --vert: #7f9c82;
+  --rouge: #b0503f;
+  --serif: Georgia, "Times New Roman", serif;
+  --mono: ui-monospace, "Courier New", monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: radial-gradient(ellipse at 50% 0, #1a231b 0, var(--fond) 55%) fixed;
+  background-color: var(--fond);
+  color: var(--texte);
+  font: 16px/1.55 var(--serif);
+  padding: 0 16px 60px;
+}
+main { max-width: 680px; margin: 0 auto; }
+/*#FIN:style-base*/
+
+/*#BLOC:style-entete*/
+header { padding: 44px 0 26px; border-bottom: 1px solid var(--ligne); }
+.surtitre {
+  font: 12px var(--mono);
+  color: var(--sodium);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+h1 { font-size: 40px; font-weight: 400; line-height: 1.1; margin: 10px 0 6px; }
+.sous { color: var(--doux); font-style: italic; }
+.compteur {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 20px;
+  font: 12px var(--mono);
+  color: var(--doux);
+}
+.compteur b { color: var(--texte); }
+button {
+  margin-top: 16px;
+  background: none;
+  border: 1px solid var(--ligne);
+  color: var(--texte);
+  font: 12px var(--mono);
+  padding: 9px 14px;
+  border-radius: 3px;
+}
+/*#FIN:style-entete*/
+
+/*#BLOC:style-sections*/
+details { border-bottom: 1px solid var(--ligne); }
+summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 18px 0;
+  font-size: 21px;
+}
+summary::-webkit-details-marker { display: none; }
+summary .num { font: 12px var(--mono); color: var(--sodium); }
+summary::after { content: "+"; margin-left: auto; color: var(--doux); font-family: var(--mono); }
+details[open] > summary::after { content: "−"; }
+.contenu { padding-bottom: 18px; }
+h4 {
+  font: 12px var(--mono);
+  color: var(--vert);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin: 18px 0 10px;
+}
+/*#FIN:style-sections*/
+
+/*#BLOC:style-cartes*/
+.item {
+  background: var(--carte);
+  border-left: 2px solid var(--sodium);
+  padding: 14px;
+  margin-bottom: 10px;
+}
+.item h3 { font-size: 17px; font-weight: 400; margin-bottom: 4px; }
+.item p { color: #b9bdb0; font-size: 15px; }
+.item.propose { border-left-color: var(--vert); }
+.item.vide { background: none; border: 1px dashed var(--ligne); }
+.item.vide p { color: var(--doux); font-style: italic; }
+.item.regle { border-left-color: var(--rouge); }
+.t {
+  display: inline-block;
+  font: 10px var(--mono);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.t.d { color: var(--sodium); }
+.t.p { color: var(--vert); }
+.t.v { color: var(--doux); }
+/*#FIN:style-cartes*/
+</style>
+<meta property="og:title" content="Alpha">
+<meta name="twitter:title" content="Alpha">
+<meta name="application-name" content="Alpha">
+<meta name="apple-mobile-web-app-title" content="Alpha">
+<meta name="description" content="Art">
+<meta property="og:description" content="Art">
+<meta name="twitter:description" content="Art">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="./icon.png">
+<meta property="og:image" content="https://mekeirish.github.io/Alpha/icon.png">
+<meta name="twitter:image" content="https://mekeirish.github.io/Alpha/icon.png">
+<meta name="twitter:card" content="summary">
+<meta property="og:url" content="https://mekeirish.github.io/Alpha/">
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#162e18">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="./icon.png">
+<link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1320x2868.png">
+<link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1206x2622.png">
+<link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1290x2796.png">
+<link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1179x2556.png">
+<link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1284x2778.png">
+<link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1170x2532.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1242x2688.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="./splash-828x1792.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1125x2436.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash-1242x2208.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="./splash-750x1334.png">
+<link rel="apple-touch-startup-image" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="./splash-640x1136.png">
+</head>
+<body>
+<main>
+
+<!--#BLOC:entete-->
+<header>
+  <div class="surtitre">Dossier confidentiel</div>
+  <h1>Alpha</h1>
+  <p class="sous">Titre provisoire. Ils construisent ce que personne ne pourra éteindre.</p>
+  <div class="compteur">
+    <span><b id="nd">0</b> décidés</span>
+    <span><b id="np">0</b> proposés</span>
+    <span><b id="nv">0</b> à remplir</span>
+  </div>
+  <button id="plier">Tout ouvrir</button>
+</header>
+<!--#FIN:entete-->
+
+<!--#BLOC:noyau-->
+<details open>
+  <summary><span class="num">01</span>Le noyau</summary>
+  <div class="contenu">
+    <div class="item">
+      <span class="t d">Décidé</span>
+      <h3>L'histoire</h3>
+      <p>Alpha, un vibe codeur, fonde une société secrète. Partie de quelques personnes, elle s'étend dans son pays, puis dans le monde, et reste cachée.</p>
+    </div>
+    <div class="item">
+      <span class="t d">Décidé</span>
+      <h3>L'ambiance</h3>
+      <p>Sombre et tendue. Esprit Fight Club et atmosphère à la David Fincher, mais dans le monde réel, avec une autre histoire.</p>
+    </div>
+    <div class="item">
+      <span class="t d">Décidé</span>
+      <h3>La forme</h3>
+      <p>Pensée comme un film. Première version : une animation intelligente avec narration.</p>
+    </div>
+    <div class="item vide">
+      <span class="t v">À remplir</span>
+      <h3>La question centrale</h3>
+      <p>Que doit se demander le spectateur en sortant ?</p>
+    </div>
+  </div>
+</details>
+<!--#FIN:noyau-->
+
+<!--#BLOC:monde-->
+<details>
+  <summary><span class="num">02</span>Le monde</summary>
+  <div class="contenu">
+    <div class="item">
+      <span class="t d">Décidé</span>
+      <h3>La menace</h3>
+      <p>Des dirigeants veulent contrôler la population.</p>
+    </div>
+    <div class="item">
+      <span class="t d">Décidé</span>
+      <h3>Les éveillés</h3>
+      <p>La cause est vitale, mais seulement aux yeux des éveillés, ou de ceux qui ont été touchés.</p>
+    </div>
+    <div class="item vide">
+      <span class="t v">À remplir</span>
+      <h3>Les armes du contrôle</h3>
+      <p>Comment les dirigeants tiennent-ils les gens, concrètement ?</p>
+    </div>
+    <div class="item vide">
+      <span class="t v">À remplir</span>
+      <h3>L'époque et le lieu</h3>
+      <p>Quand, où, dans quel pays tout commence ?</p>
+    </div>
+  </div>
+</details>
+<!--#FIN:monde-->
+
+<!--#BLOC:societe-->
+<details>
+  <summary><span class="num">03</span>La société</summary>
+  <div class="contenu">
+    <div class="item">
+      <span class="t d">Décidé</span>
+      <h3>Le but</h3>
+      <p>La liberté. Le groupe entre en résistance.</p>
+    </div>
+    <div class="item">
+      <span class="t d">Décidé</span>
+      <h3>L'expansion</h3>
+      <p>Quelques points dans le pays, puis dans le monde. Les points grandissent jusqu'à former une société présente partout, toujours secrète.</p>
+    </div>
+    <div class="item vide">
+      <span class="t v">À remplir</span>
+      <h3>Son nom et son signe</h3>
+      <p>Comment s'appelle-t-elle ? Comment deux membres se reconnaissent-ils ?</p>
+    </div>
+    <div class="item vide">
+      <span class="t v">À remplir</span>
+      <h3>L'entrée</h3>
+      <p>Quelles épreuves faut-il passer pour être admis ?</p>
+    </div>
+  </div>
+</details>
+<!--#FIN:societe-->
+
+<!--#BLOC:regles-->
+<details>
+  <summary><span class="num">04</span>Le code</summary>
+  <div class="contenu">
+    <h4>Les règles</h4>
+    <div class="item regle">
+      <span class="t d">Décidé</span>
+      <h3>Dix avant de vendre</h3>
+      <p>Aucun produit n'est vendu avant que dix membres l'aient vu, essayé et testé.</p>
+    </div>
+    <div class="item regle">
+      <span class="t d">Décidé</span>
+      <h3>Zéro IA en production</h3>
+      <p>Le produit fonctionne sans API. Il doit être vraiment indépendant.</p>
+    </div>
+    <div class="item vide">
+      <span class="t v">À remplir</span>
+      <h3>Règles suivantes</h3>
+      <p>Le secret, l'argent, la trahison, l'aide entre membres…</p>
+    </div>
+    <h4>Les sanctions</h4>
+    <div class="item vide">
+      <span class="t v">À remplir</span>
+      <h3>Ceux qui enfreignent</h3>
+      <p>Que perd-on ? Qui juge ? Peut-on se racheter ?</p>
+    </div>
+  </div>
+</details>
+<!--#FIN:regles-->
+
+<!--#BLOC:hierarchie-->
+<details>
+  <summary><span class="num">05</span>La hiérarchie</summary>
+  <div class="contenu">
+    <div class="item">
+      <span class="t d">Décidé</span>
+      <h3>Le principe</h3>
+      <p>Le rang dépend du respect des règles et du travail fourni. Un vibe codeur peut dépasser un vétéran qui ne produit rien.</p>
+    </div>
+    <h4>D'où l'on vient</h4>
+    <div class="item">
+      <span class="t d">Décidé</span>
+      <h3>Vétéran</h3>
+      <p>Ancien développeur, il savait coder à la main avant de rejoindre le groupe.</p>
+    </div>
+    <div class="item">
+      <span class="t d">Décidé</span>
+      <h3>Vibe codeur</h3>
+      <p>Il construit avec l'IA sans avoir appris à coder à la main.</p>
+    </div>
+    <h4>Les rangs</h4>
+    <div class="item vide">
+      <span class="t v">À remplir</span>
+      <h3>Noms, conditions, pouvoirs</h3>
+      <p>Combien de rangs ? Comment monte-t-on ? Comment tombe-t-on ?</p>
+    </div>
+  </div>
+</details>
+<!--#FIN:hierarchie-->
+
+<!--#BLOC:personnages-->
+<details>
+  <summary><span class="num">06</span>Les personnages</summary>
+  <div class="contenu">
+    <div class="item">
+      <span class="t d">Décidé</span>
+      <h3>Alpha</h3>
+      <p>Le fondateur. Il se lance dans le vibe coding, trouve d'autres comme lui et construit le groupe.</p>
+    </div>
+    <div class="item vide">
+      <span class="t v">À remplir</span>
+      <h3>La blessure d'Alpha</h3>
+      <p>Qu'est-ce qui l'a touché au point de tout commencer ?</p>
+    </div>
+    <div class="item vide">
+      <span class="t v">À remplir</span>
+      <h3>Le premier vétéran</h3>
+      <p>Celui qui se moquait le plus fort, et qui finit par venir.</p>
+    </div>
+    <div class="item vide">
+      <span class="t v">À remplir</span>
+      <h3>Le transgresseur</h3>
+      <p>Celui qui vend avant les dix tests.</p>
+    </div>
+    <div class="item vide">
+      <span class="t v">À remplir</span>
+      <h3>Le visage du pouvoir</h3>
+      <p>Qui incarne les dirigeants à l'écran ?</p>
+    </div>
+  </div>
+</details>
+<!--#FIN:personnages-->
+
+<!--#BLOC:recit-->
+<details>
+  <summary><span class="num">07</span>Le récit</summary>
+  <div class="contenu">
+    <div class="item propose">
+      <span class="t p">Proposé</span>
+      <h3>Découpage en cinq actes</h3>
+      <p>Les éléments viennent de ton idée. L'ordre des actes reste à valider.</p>
+    </div>
+    <h4>Acte I · La vitesse</h4>
+    <div class="item">
+      <span class="t d">Décidé</span>
+      <p>Des gens vibe codent, déploient vite, vendent, puis les problèmes arrivent. Les développeurs se moquent d'eux.</p>
+    </div>
+    <h4>Acte II · Le cercle</h4>
+    <div class="item">
+      <span class="t d">Décidé</span>
+      <p>Alpha réunit d'autres vibe codeurs. Le groupe se donne des règles et des tests.</p>
+    </div>
+    <h4>Acte III · Les vétérans</h4>
+    <div class="item">
+      <span class="t d">Décidé</span>
+      <p>Les moqueurs rejoignent le groupe. La guerre des camps s'arrête, la hiérarchie du mérite commence.</p>
+    </div>
+    <h4>Acte IV · La résistance</h4>
+    <div class="item">
+      <span class="t d">Décidé</span>
+      <p>Le groupe s'étend et résiste aux dirigeants pour la liberté.</p>
+    </div>
+    <h4>Acte V · La fin</h4>
+    <div class="item vide">
+      <span class="t v">À remplir</span>
+      <p>Victoire, chute, ou quelque chose de plus trouble ?</p>
+    </div>
+  </div>
+</details>
+<!--#FIN:recit-->
+
+<!--#BLOC:direction-->
+<details>
+  <summary><span class="num">08</span>Image et son</summary>
+  <div class="contenu">
+    <div class="item propose">
+      <span class="t p">Proposé</span>
+      <h3>La lumière</h3>
+      <p>Verts froids et jaune sodium. Les visages éclairés surtout par les écrans, le reste dans l'ombre.</p>
+    </div>
+    <div class="item propose">
+      <span class="t p">Proposé</span>
+      <h3>La voix</h3>
+      <p>Narrateur grave et calme, qui n'élève jamais le ton. Algenib, comme dans tes publicités, peut servir d'essai.</p>
+    </div>
+    <div class="item vide">
+      <span class="t v">À remplir</span>
+      <h3>Son, format et durée</h3>
+      <p>Musique ou seulement des bruits ? Vertical ou horizontal ? Combien de minutes ?</p>
+    </div>
+  </div>
+</details>
+<!--#FIN:direction-->
+
+<!--#BLOC:scenes-->
+<details>
+  <summary><span class="num">09</span>Scènes et narration</summary>
+  <div class="contenu">
+    <div class="item vide">
+      <span class="t v">À remplir</span>
+      <h3>Scène 1</h3>
+      <p>Image · Voix off · Son</p>
+    </div>
+  </div>
+</details>
+<!--#FIN:scenes-->
+
+<!--#BLOC:idees-->
+<details>
+  <summary><span class="num">10</span>Table des idées</summary>
+  <div class="contenu">
+    <div class="item propose">
+      <span class="t p">Proposé</span>
+      <h3>Le sens de la règle sans API</h3>
+      <p>Tout ce qui dépend d'un serveur peut être coupé par ceux qui le tiennent. Leurs outils, eux, marchent sans demander la permission.</p>
+    </div>
+    <div class="item propose">
+      <span class="t p">Proposé</span>
+      <h3>Le jour où l'IA s'éteint</h3>
+      <p>Les dirigeants coupent l'accès à l'IA. Les vibe codeurs ne peuvent plus construire, et les vétérans deviennent les seuls à pouvoir transmettre.</p>
+    </div>
+  </div>
+</details>
+<!--#FIN:idees-->
+
+</main>
+<script>
+/*#BLOC:script*/
+const compter = (classe) => document.querySelectorAll(".t." + classe).length;
+document.getElementById("nd").textContent = compter("d");
+document.getElementById("np").textContent = compter("p");
+document.getElementById("nv").textContent = compter("v");
+
+const bouton = document.getElementById("plier");
+bouton.addEventListener("click", () => {
+  const ouvrir = bouton.textContent === "Tout ouvrir";
+  document.querySelectorAll("details").forEach((d) => (d.open = ouvrir));
+  bouton.textContent = ouvrir ? "Tout fermer" : "Tout ouvrir";
+});
+/*#FIN:script*/
+</script>
+<!-- mastercode:modules:start -->
+<script>
+if ('serviceWorker' in navigator) {
+window.addEventListener('load',()=>{
+navigator.serviceWorker.register('./sw.js').catch(err=>console.error(err));
+});
+}
+</script>
+
+<style id="mastercode-signature-style">
+#mastercode-signature{
+  position:fixed;
+  left:0;
+  right:0;
+  bottom:calc(3px + env(safe-area-inset-bottom, 0px));
+  z-index:2147482000;
+  text-align:center;
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-size:10px;
+  font-weight:500;
+  letter-spacing:.06em;
+  color:rgba(148,163,184,.55);
+  pointer-events:none;
+  user-select:none;
+  -webkit-user-select:none;
+}
+</style>
+<div id="mastercode-signature">Made by Laiche Brahim</div>
+    
+
+<style id="mastercode-native-style">
+html{
+  touch-action:manipulation;
+  overscroll-behavior:none;
+}
+body{
+  overscroll-behavior:none;
+  -webkit-touch-callout:none;
+  -webkit-user-select:none;
+  user-select:none;
+}
+input,textarea,[contenteditable="true"]{
+  -webkit-user-select:text;
+  user-select:text;
+}
+</style>
+<script>
+(function(){
+  document.addEventListener('gesturestart', function(e){ e.preventDefault(); }, { passive:false });
+  document.addEventListener('contextmenu', function(e){
+    var t = e.target;
+    if(t && t.closest && t.closest('input,textarea,[contenteditable="true"]')) return;
+    e.preventDefault();
+  });
+})();
+</script>
+    
+
+<script>
+(function(){
+  if(!('wakeLock' in navigator)) return;
+  var lock = null;
+  async function acquire(){
+    try{
+      lock = await navigator.wakeLock.request('screen');
+      lock.addEventListener('release', function(){ lock = null; });
+    }catch(e){}
+  }
+  document.addEventListener('visibilitychange', function(){
+    if(document.visibilityState === 'visible' && !lock) acquire();
+  });
+  document.addEventListener('pointerdown', function(){ if(!lock) acquire(); }, { once:true });
+  acquire();
+})();
+</script>
+    
+
+<style id="mastercode-update-style">
+#mastercode-update{
+  position:fixed;
+  top:calc(44px + env(safe-area-inset-top, 0px));
+  left:50%;
+  transform:translate(-50%,-300%);
+  z-index:2147483100;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  max-width:calc(100% - 24px);
+  padding:7px 8px 7px 14px;
+  border-radius:999px;
+  background:rgba(17,19,25,.96);
+  border:1px solid rgba(232,184,76,.4);
+  box-shadow:0 8px 28px rgba(0,0,0,.4);
+  color:#f3d58f;
+  font:600 11px/1.2 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  transition:transform .3s ease;
+}
+#mastercode-update.show{
+  transform:translate(-50%,0);
+}
+#mastercode-update button{
+  border:0;
+  border-radius:999px;
+  padding:7px 12px;
+  background:linear-gradient(135deg,#f5d88f,#e8b84c);
+  color:#17130a;
+  font:800 10px/1 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  letter-spacing:.05em;
+  cursor:pointer;
+}
+</style>
+<div id="mastercode-update">
+  <span>Nouvelle version disponible</span>
+  <button type="button" id="mastercode-update-btn">RECHARGER</button>
+</div>
+<script>
+(function(){
+  var el = document.getElementById('mastercode-update');
+  var btn = document.getElementById('mastercode-update-btn');
+  if(!el || !btn) return;
+  function beep(notes){
+    try{
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if(!AC) return;
+      var ctx = window.__mcAudio || (window.__mcAudio = new AC());
+      if(ctx.state === 'suspended') ctx.resume().catch(function(){});
+      var t0 = ctx.currentTime + .01;
+      notes.forEach(function(freq, i){
+        var osc = ctx.createOscillator();
+        var gain = ctx.createGain();
+        var t = t0 + i * .12;
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, t);
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.exponentialRampToValueAtTime(.08, t + .015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + .3);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + .32);
+      });
+    }catch(e){}
+  }
+  document.addEventListener('pointerdown', function(){
+    try{
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if(!AC) return;
+      var ctx = window.__mcAudio || (window.__mcAudio = new AC());
+      if(ctx.state === 'suspended') ctx.resume().catch(function(){});
+    }catch(e){}
+  }, { once:true });
+  /* Compare la date de la page ouverte à celle du site : marche après FORGER, INJECTER ou un envoi par Hubcode */
+  var opened = Date.parse(document.lastModified);
+  var shown = false;
+  function check(){
+    if(shown || !navigator.onLine) return;
+    fetch('./index.html', { method:'HEAD', cache:'no-store' }).then(function(r){
+      var online = r.ok ? Date.parse(r.headers.get('last-modified') || '') : 0;
+      if(shown || !online || online <= opened + 1000) return;
+      shown = true;
+      el.classList.add('show');
+      beep([523.25, 783.99]);
+    }).catch(function(){});
+  }
+  document.addEventListener('visibilitychange', function(){
+    if(document.visibilityState === 'visible') check();
+  });
+  setInterval(function(){
+    if(document.visibilityState === 'visible') check();
+  }, 300000);
+  setTimeout(check, 3000);
+  btn.addEventListener('click', function(){ location.reload(); });
+})();
+</script>
+    
+
+<script>
+(function(){
+  if(!navigator.vibrate) return;
+  document.addEventListener('click', function(e){
+    var t = e.target && e.target.closest ? e.target.closest('button,[role="button"],a,input[type="button"],input[type="submit"]') : null;
+    if(t) navigator.vibrate(8);
+  }, true);
+})();
+</script>
+    
+
+<script>
+(function(){
+  var DARK = '#162e18';
+  var LIGHT = '#ffffff';
+  var mq = window.matchMedia('(prefers-color-scheme: dark)');
+  function apply(){
+    var tag = document.querySelector('meta[name="theme-color"]');
+    if(!tag){
+      tag = document.createElement('meta');
+      tag.setAttribute('name', 'theme-color');
+      document.head.appendChild(tag);
+    }
+    tag.setAttribute('content', mq.matches ? DARK : LIGHT);
+  }
+  apply();
+  if(mq.addEventListener) mq.addEventListener('change', apply);
+})();
+</script>
+    
+
+<style id="mastercode-install-style">
+#mastercode-install{
+  position:fixed;
+  left:16px;
+  right:16px;
+  bottom:calc(16px + env(safe-area-inset-bottom, 0px));
+  z-index:2147483000;
+  width:auto;
+  max-width:460px;
+  margin:0 auto;
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+#mastercode-install[hidden],
+#mastercode-install-panel[hidden]{
+  display:none!important;
+}
+#mastercode-install-button{
+  width:100%;
+  min-height:54px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:11px;
+  padding:13px 20px;
+  border:1px solid rgba(255,224,155,.5);
+  border-radius:17px;
+  color:#17130a;
+  background:linear-gradient(135deg,#f5d88f 0%,#e8b84c 48%,#d6a23a 100%);
+  box-shadow:0 9px 30px rgba(0,0,0,.3),0 0 24px rgba(232,184,76,.16);
+  font-size:13px;
+  font-weight:850;
+  letter-spacing:.045em;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .15s ease,filter .15s ease;
+}
+#mastercode-install-button:active{
+  transform:scale(.98);
+  filter:brightness(.95);
+}
+#mastercode-install-button svg{
+  width:21px;
+  height:21px;
+  flex-shrink:0;
+}
+#mastercode-install-panel{
+  margin-bottom:10px;
+  padding:17px;
+  color:#f8fafc;
+  background:rgba(17,19,25,.97);
+  border:1px solid rgba(232,184,76,.3);
+  border-radius:18px;
+  box-shadow:0 14px 45px rgba(0,0,0,.48);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+}
+#mastercode-install-panel .mc-install-title{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:12px;
+  color:#f3d58f;
+  font-size:14px;
+  font-weight:850;
+}
+#mastercode-install-panel .mc-install-close{
+  width:30px;
+  height:30px;
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:9px;
+  color:#cbd5e1;
+  background:rgba(255,255,255,.06);
+  font-size:19px;
+  cursor:pointer;
+}
+#mastercode-install-panel .mc-install-step{
+  display:flex;
+  align-items:flex-start;
+  gap:11px;
+  margin-top:12px;
+  color:#cbd5e1;
+  font-size:12px;
+  line-height:1.55;
+}
+#mastercode-install-panel .mc-install-number{
+  width:25px;
+  height:25px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  border-radius:8px;
+  color:#e8b84c;
+  background:rgba(232,184,76,.12);
+  font-size:11px;
+  font-weight:900;
+}
+#mastercode-install-panel strong{
+  color:#fff;
+}
+#mastercode-install-panel .mc-install-note{
+  margin-top:13px;
+  padding-top:11px;
+  border-top:1px solid rgba(255,255,255,.08);
+  color:#94a3b8;
+  font-size:10px;
+  line-height:1.5;
+}
+@media(min-width:700px){
+  #mastercode-install{
+    bottom:24px;
+  }
+}
+</style>
+
+<div id="mastercode-install" hidden>
+  <div id="mastercode-install-panel" hidden>
+    <div class="mc-install-title">
+      <span>Installer sur votre téléphone</span>
+      <button type="button" class="mc-install-close" id="mastercode-install-close" aria-label="Fermer">×</button>
+    </div>
+    <div class="mc-install-step">
+      <span class="mc-install-number">1</span>
+      <span>Appuyez sur le bouton <strong>Partager</strong> de Safari.</span>
+    </div>
+    <div class="mc-install-step">
+      <span class="mc-install-number">2</span>
+      <span>Faites défiler les options et choisissez <strong>Sur l’écran d’accueil</strong>.</span>
+    </div>
+    <div class="mc-install-step">
+      <span class="mc-install-number">3</span>
+      <span>Appuyez sur <strong>Ajouter</strong> pour installer l’application.</span>
+    </div>
+    <div class="mc-install-note">L’application sera accessible directement depuis l’écran d’accueil de votre iPhone.</div>
+  </div>
+
+  <button type="button" id="mastercode-install-button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="4" y="3" width="16" height="18" rx="3"/>
+      <path d="M12 8v8M8.5 12.5 12 16l3.5-3.5"/>
+    </svg>
+    <span>INSTALLER L’APPLICATION</span>
+  </button>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  const root = document.getElementById('mastercode-install');
+  const button = document.getElementById('mastercode-install-button');
+  const panel = document.getElementById('mastercode-install-panel');
+  const close = document.getElementById('mastercode-install-close');
+
+  if(!root || !button || !panel) return;
+
+  const standalone = window.matchMedia('(display-mode: standalone)').matches ||
+    window.navigator.standalone === true;
+
+  if(standalone) return;
+
+  const ua = navigator.userAgent || '';
+  const isIOS = /iphone|ipad|ipod/i.test(ua) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+  let deferredPrompt = null;
+
+  if(isIOS){
+    root.hidden = false;
+  }
+
+  window.addEventListener('beforeinstallprompt', function(event){
+    event.preventDefault();
+    deferredPrompt = event;
+    root.hidden = false;
+    panel.hidden = true;
+  });
+
+  button.addEventListener('click', async function(){
+    if(deferredPrompt){
+      const promptEvent = deferredPrompt;
+      deferredPrompt = null;
+
+      try{
+        await promptEvent.prompt();
+        const result = await promptEvent.userChoice;
+
+        if(result && result.outcome === 'accepted'){
+          root.hidden = true;
+          panel.hidden = true;
+        }
+      }catch(error){
+        console.error('Installation PWA:', error);
+      }
+      return;
+    }
+
+    if(isIOS){
+      panel.hidden = !panel.hidden;
+    }
+  });
+
+  if(close){
+    close.addEventListener('click', function(){
+      panel.hidden = true;
+    });
+  }
+
+  window.addEventListener('appinstalled', function(){
+    root.hidden = true;
+    panel.hidden = true;
+    deferredPrompt = null;
+  });
+})();
+</script>
+    
+</body>
+</html>
